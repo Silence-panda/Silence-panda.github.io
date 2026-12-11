@@ -1,5 +1,6 @@
 # Silence‑panda.github.io
-🌐 Language: [English](README.en.md) | [简体中文](README.md)
+
+🌐 切换语言：[English](README.EN.md)
 
 这里是 Silence panda（辰墨）的个人主页 & 静态技术博客。
 
