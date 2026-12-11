@@ -4,7 +4,7 @@
 
 这里是 Silence panda（辰墨）的个人主页 & 静态技术博客。
 
-**网站 Website：https://silence‑panda.github.io/**
+**网站 Website：https://Silence‑panda.github.io/**
 
 我是一名软件工程专业在校生。日常学习 Java、C、Python，前后端开发、嵌入式开发、项目实践，会在这里记录学习笔记、踩坑复盘、项目总结与一些随笔，欢迎来访交流。
 
