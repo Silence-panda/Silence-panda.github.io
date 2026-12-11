@@ -4,7 +4,7 @@ Switch language：[简体中文](README.md)
 
 This is the personal homepage and static technical blog of Silence panda.
 
-**Website：https://silence‑panda.github.io/**
+**Website：[https://silence‑panda.github.io/](https://silence-panda.github.io/)**
 
 I am a software‑engineering student. I work with Java, C, Python, full‑stack development and embedded systems. I document my study notes, problem‑solving records, project summaries and occasional essays here. Feel free to visit and communicate with me.
 
