@@ -1,0 +1,679 @@
+/* ================= 设计变量 ================= */
+:root {
+    --bg: #f0f0f0;
+    /* 页面底色（浅灰） */
+    --card: #ffffff;
+    /* 主体卡片底色 */
+    --accent: #1f1f1f;
+    /* 主题色：黑（按钮、Logo、选中态） */
+    --accent-dark: #0d0d0d;
+    /* 主题色深一档（标题、激活文字） */
+    --accent-soft: #ececec;
+    /* 主题色浅底（悬停、浅色按钮） */
+    --on-accent: #ffffff;
+    /* 压在主题色底上的文字色 */
+    --text: #262626;
+    /* 正文 */
+    --text-2: #595959;
+    /* 次要文字 */
+    --text-3: #9a9a9a;
+    /* 弱化文字 */
+    --line: #ececec;
+    /* 分隔线 */
+    --soft: #f6f6f6;
+    /* 浅色块底 */
+    --chip: #f2f2f2;
+    /* 标签、筛选按钮底色 */
+    --photo-1: #e6ecf2;
+    /* 文章配图色块：起色 */
+    --photo-2: #c8d6e4;
+    /* 文章配图色块：止色 */
+    --photo-label: #51606e;
+    /* 配图色块上的标注文字 */
+    --photo-label-bg: rgba(255, 255, 255, .75);
+    --shadow: 0 1px 3px rgba(20, 40, 30, .05);
+    --radius: 10px;
+}
+
+/* 暗色主题：只覆盖上面这组变量，其余样式全部复用 */
+/* VitePress 的暗色模式是在 <html> 上加 dark 类名，不是 data-theme */
+.dark {
+    --bg: #101010;
+    --card: #1a1a1a;
+    --accent: #f0f0f0;
+    /* 主题色反过来变白 */
+    --accent-dark: #ffffff;
+    /* 标题、激活文字用白 */
+    --accent-soft: #2b2b2b;
+    --on-accent: #141414;
+    /* 白色按钮上的文字用黑 */
+    --text: #ebebeb;
+    --text-2: #a8a8a8;
+    --text-3: #7b7b7b;
+    --line: #2c2c2c;
+    --soft: #232323;
+    --chip: #262626;
+    --photo-1: #2d3236;
+    --photo-2: #3b4348;
+    --photo-label: #c9d1d6;
+    --photo-label-bg: rgba(0, 0, 0, .4);
+    --shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+
+.layout * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+.layout a {
+    color: inherit;
+    text-decoration: none
+}
+
+.layout ul {
+    list-style: none
+}
+
+.layout button {
+    font: inherit;
+    border: 0;
+    background: none;
+    cursor: pointer
+}
+
+/* ================= 整体布局：左 / 中 / 右 三栏 ================= */
+.home-card {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 26px 34px 44px;
+    box-shadow: var(--shadow);
+    transition: background-color .2s;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 270px;
+    gap: 36px;
+    align-items: start;
+    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--text);
+}
+
+/* 关键：网格子项默认 min-width:auto，窄屏下会把容器撑宽，必须归零 */
+.layout>* {
+    min-width: 0
+}
+
+/* ================= 通用：图标 ================= */
+.ico {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    display: inline-block
+}
+
+.ico svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+/* ================= 通用：图片占位色块 ================= */
+.ph {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.ph-label {
+    font-size: 12px;
+    color: #fff;
+    background: rgba(0, 0, 0, .3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: .03em;
+}
+
+/* ================= 通用：侧栏小标题 ================= */
+.side-title {
+    font-size: 13px;
+    color: var(--text-3);
+    font-weight: 600;
+    margin: 30px 0 12px
+}
+
+/* ================= 左栏：站点名 ================= */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 6px 0 22px
+}
+
+.brand-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo .ico {
+    width: 17px;
+    height: 17px
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    letter-spacing: .02em
+}
+
+/* ================= 左栏：明暗主题切换按钮 ================= */
+.theme-toggle {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+.theme-toggle .ico {
+    width: 17px;
+    height: 17px
+}
+
+/* 浅色模式下显示月亮（点了变暗），暗色模式下显示太阳（点了变亮） */
+.theme-toggle .i-sun {
+    display: none
+}
+
+.dark .theme-toggle .i-sun {
+    display: inline-block
+}
+
+.dark .theme-toggle .i-moon {
+    display: none
+}
+
+/* ================= 左栏：导航 ================= */
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 8px;
+    border-radius: 8px;
+    color: var(--text-2);
+    font-size: 15px;
+}
+
+.nav-item:hover {
+    background: var(--soft)
+}
+
+.nav-item.active {
+    color: var(--accent-dark);
+    font-weight: 600
+}
+
+/* ================= 左栏：站点统计 ================= */
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px
+}
+
+.stat {
+    background: var(--soft);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-3)
+}
+
+.stat-num {
+    font-size: 17px;
+    font-weight: 700
+}
+
+/* ================= 左栏：Follow Me ================= */
+.follow {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+.follow-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.follow-btn:hover {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+/* ================= 左栏：标签 ================= */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.tag {
+    background: var(--chip);
+    border-radius: 7px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--text-2)
+}
+
+.tag:hover {
+    background: var(--accent-soft);
+    color: var(--accent-dark)
+}
+
+/* ================= 中栏：封面区 ================= */
+.hero {
+    position: relative;
+    margin-bottom: 26px
+}
+
+.ph-hero {
+    height: 300px;
+    background: linear-gradient(135deg, #8fd3b0 0%, #5fa8b8 55%, #4b7fa8 100%)
+}
+
+.hero-title {
+    position: absolute;
+    right: 112px;
+    bottom: 26px;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+}
+
+.ph-avatar {
+    position: absolute;
+    right: 26px;
+    bottom: -16px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid var(--card);
+    background: linear-gradient(135deg, #c9d6e8, #8fa5c0);
+}
+
+.ph-avatar .ph-label {
+    font-size: 11px
+}
+
+/* ================= 中栏：分类筛选条 ================= */
+.filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.chip {
+    background: var(--chip);
+    color: var(--text-2);
+    border-radius: 7px;
+    padding: 5px 15px;
+    font-size: 13px
+}
+
+.chip:hover {
+    background: var(--accent-soft)
+}
+
+.chip.active {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+.slogan {
+    font-size: 13px;
+    color: var(--text-3);
+    white-space: nowrap
+}
+
+/* ================= 中栏：文章卡片 ================= */
+.post {
+    padding-bottom: 26px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--line)
+}
+
+.post:last-child {
+    border-bottom: 0;
+    margin-bottom: 0
+}
+
+.post-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px
+}
+
+.ph-avatar-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex: none;
+    background: linear-gradient(135deg, #c9d6e8, #8fa5c0);
+}
+
+.ph-avatar-sm .ph-label {
+    font-size: 10px;
+    padding: 2px 5px;
+    white-space: nowrap
+}
+
+.post-author {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4
+}
+
+.post-author .name {
+    font-size: 14px;
+    color: var(--text-2)
+}
+
+.post-author .time {
+    font-size: 12px;
+    color: var(--text-3)
+}
+
+.post-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px
+}
+
+.post-title a {
+    color: var(--accent-dark)
+}
+
+.post-title a:hover {
+    text-decoration: underline
+}
+
+.post-excerpt {
+    color: var(--text-2);
+    font-size: 15px;
+    margin-bottom: 14px
+}
+
+/* 【图片位：文章配图】色块，真图替换后高度可删 */
+.ph-photo {
+    height: 340px;
+    background: linear-gradient(135deg, var(--photo-1), var(--photo-2));
+    margin-bottom: 14px
+}
+
+.ph-photo .ph-label {
+    color: var(--photo-label);
+    background: var(--photo-label-bg)
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-3);
+    flex-wrap: wrap
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px
+}
+
+.meta-item .ico {
+    width: 15px;
+    height: 15px
+}
+
+.read-btn {
+    margin-left: auto;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 7px;
+    padding: 5px 16px;
+    font-size: 13px
+}
+
+.read-btn:hover {
+    background: var(--accent-dark)
+}
+
+/* ================= 右栏 ================= */
+.top-icons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    color: var(--text-3);
+    margin-bottom: 6px
+}
+
+.top-icons .ico {
+    width: 19px;
+    height: 19px
+}
+
+.ph-daily {
+    height: 150px;
+    background: linear-gradient(135deg, #9fd0e6, #6fa5c8)
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    gap: 9px
+}
+
+.about li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-2)
+}
+
+.about .ico {
+    color: var(--accent)
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-2)
+}
+
+.links a::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    border: 1px solid var(--text-3);
+    flex: none;
+}
+
+.links a:hover {
+    color: var(--accent-dark)
+}
+
+/* 【图片位：专题页缩略图】三张色块 */
+.topics {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.topic {
+    position: relative;
+    height: 86px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 14px;
+}
+
+.topic-name {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .3)
+}
+
+.topic-tip {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 11px;
+    color: #fff;
+    background: rgba(0, 0, 0, .28);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.ph-t1 {
+    background: linear-gradient(135deg, #f3b6c4, #d98aa5)
+}
+
+.ph-t2 {
+    background: linear-gradient(135deg, #8fb8e8, #5f8fc8)
+}
+
+.ph-t3 {
+    background: linear-gradient(135deg, #a9d8b8, #6fb88c)
+}
+
+/* ================= 响应式 ================= */
+@media (max-width:1100px) {
+    .layout {
+        grid-template-columns: 190px minmax(0, 1fr)
+    }
+
+    .side-right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px
+    }
+
+    .side-right .top-icons {
+        grid-column: 1 / -1
+    }
+
+    .side-right .side-title {
+        margin-top: 8px
+    }
+}
+
+@media (max-width:760px) {
+    .home-card {
+        padding: 20px 18px 32px;
+        border-radius: 16px
+    }
+
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px
+    }
+
+    .side-right {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .ph-hero {
+        height: 200px
+    }
+
+    .ph-photo {
+        height: 200px
+    }
+
+    .hero-title {
+        font-size: 22px;
+        right: 96px;
+        bottom: 20px
+    }
+
+    .filter {
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .slogan {
+        display: none
+    }
+}
