@@ -153,7 +153,7 @@
     margin: 30px 0 12px
 }
 
-/* ================= 左栏：站点名 ================= */
+/* ================= 左栏：上名字 ================= */
 .brand {
     display: flex;
     align-items: center;
@@ -162,8 +162,8 @@
 }
 
 .brand-logo {
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: var(--accent);
     color: var(--on-accent);
@@ -173,8 +173,8 @@
 }
 
 .brand-logo .ico {
-    width: 17px;
-    height: 17px
+    width: 30px;
+    height: 30px
 }
 
 .brand-name {
@@ -182,6 +182,13 @@
     font-weight: 700;
     color: var(--accent-dark);
     letter-spacing: .02em
+}
+
+.frame-left-shangxia {
+    display: flex;
+    /* 从上到下排 */
+    flex-direction: column;
+    /* gap: 5px; */
 }
 
 /* ================= 左栏：明暗主题切换按钮 ================= */
@@ -346,7 +353,10 @@
     border-radius: 50%;
     border: 3px solid var(--card);
     background: linear-gradient(135deg, #c9d6e8, #8fa5c0);
+    object-fit: cover;  /* 图片不是正方形时裁切而不是拉伸 */
+    border-radius: 50%; /* 想要圆形头像 */    
 }
+
 
 .ph-avatar .ph-label {
     font-size: 11px
@@ -417,6 +427,7 @@
     border-radius: 50%;
     flex: none;
     background: linear-gradient(135deg, #c9d6e8, #8fa5c0);
+    object-fit: cover;  /* 图片不是正方形时裁切而不是拉伸 */
 }
 
 .ph-avatar-sm .ph-label {

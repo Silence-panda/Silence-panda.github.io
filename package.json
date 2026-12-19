@@ -1,5 +1,6 @@
 {
   "name": "silence-panda.github.io",
+  "type": "module",
   "version": "1.0.0",
   "description": "切换语言：[English](README.EN.md)",
   "scripts": {

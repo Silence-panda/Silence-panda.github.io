@@ -2,7 +2,8 @@
   <article class="post">
     <header class="post-head">
       <!-- 【图片位 3】作者头像 -->
-      <div class="ph ph-avatar-sm"><span class="ph-label">头像</span></div>
+      <!-- <div class="ph ph-avatar-sm"><span class="ph-label">头像</span></div> -->
+      <img class="ph ph-avatar-sm" src="/avatar.png"></img>
       <div class="post-author">
         <span class="name">{{ post.author || '辰墨' }}</span>
         <span class="time">{{ post.time }}</span>

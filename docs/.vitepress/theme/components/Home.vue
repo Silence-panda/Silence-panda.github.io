@@ -11,10 +11,12 @@
       <main class="main">
         <section class="hero">
           <!-- 【图片位 1】封面图 -->
-          <div class="ph ph-hero"><span class="ph-label">封面图 1200×420</span></div>
+          <!-- <div class="ph ph-hero"><span class="ph-label">封面图 1200×420</span></div> -->
+          <img class="ph ph-hero" src="/work.png"></img>
           <h1 class="hero-title">辰墨</h1>
           <!-- 【图片位 2】头像 -->
-          <div class="ph ph-avatar"><span class="ph-label">头像</span></div>
+          <!-- <div class="ph ph-avatar"><span class="ph-label"></span></div> -->
+          <img class="ph ph-avatar" src="/avatar.png"></img>
         </section>
 
         <div class="filter">
@@ -25,7 +27,7 @@
             <button class="chip" :class="{ active: current === 'note' }" @click="current = 'note'">408</button>
             <button class="chip" :class="{ active: current === 'life' }" @click="current = 'life'">随笔</button>
           </div>
-          <span class="slogan">写代码，也焊板子。</span>
+          <span class="slogan">写代码，画板子，打游戏😊😊😊。</span>
         </div>
 
         <PostCard v-for="post in filteredPosts" :key="post.title" :post="post" />
