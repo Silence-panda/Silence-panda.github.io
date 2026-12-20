@@ -1,8 +1,8 @@
 ---
 title: 笔记
 posts:
-  - title: github.io搭建记录
-    url: /notes/github.io网站搭建记录.md
+  - title: github.io网站搭建记录
+    url: /notes/github.io网站搭建记录.html
     date: "2026-12-20"
     cover: /work.png
     category: 软件

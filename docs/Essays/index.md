@@ -2,7 +2,7 @@
 title: 随笔
 posts:
   - title: 曾经记录
-    url: /Essays/曾经记录.md
+    url: /Essays/曾经记录.html
     date: "2024-8-25"
     category: 随笔
     description: 曾经的记录
