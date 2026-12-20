@@ -1,20 +1,20 @@
 import { createContentLoader } from 'vitepress'
 
-// 栏目首页 index.md 的 url 以 / 或 /index.html 结尾，不算文章
-const isIndex = (url: string) => url.endsWith('/') || url.endsWith('/index.html')
-
 export default {
   async load() {
-    const [sections, all] = await Promise.all([
-      createContentLoader(['notes/**/*.md', 'projects/**/*.md', 'Essays/**/*.md', 'recommends/**/*.md']).load(),
+    const [indexes, all] = await Promise.all([
+      createContentLoader('*/index.md').load(),
       createContentLoader('**/*.md').load(),
     ])
 
-    // 本地文章数：各栏目index的title数
+    // 文章：各栏目 index.md 的 posts 列表里 title 的总数（站内文章 + 外链都算）
+    const articles = indexes.reduce((sum, p) => {
+      const posts = Array.isArray(p.frontmatter.posts) ? p.frontmatter.posts : []
+      return sum + posts.filter((item: any) => item && item.title).length
+    }, 0)
 
-    // 分类：docs 下 md 页面总数
-    const articles = sections.filter((p) => !isIndex(p.url)).length
-    const pages = all.length-2-articles
+    // 分类：栏目数（每个栏目一个 index.md）
+    const pages = indexes.length
 
     // 开源仓库 + 站点创建时间：问 GitHub
     let repos = 3               // 假设有 3 个开源仓库
@@ -22,7 +22,7 @@ export default {
     const signal = AbortSignal.timeout(5000)
     try {
       const [userRes, repoRes] = await Promise.all([
-        fetch('https://api.github.com/users/Silence-panda',{ signal }),
+        fetch('https://api.github.com/users/Silence-panda', { signal }),
         fetch('https://api.github.com/repos/Silence-panda/Silence-panda.github.io', { signal }),
       ])
       if (userRes.ok) repos = (await userRes.json()).public_repos ?? 0
