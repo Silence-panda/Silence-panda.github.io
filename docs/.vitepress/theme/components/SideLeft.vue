@@ -5,11 +5,7 @@
         <!-- 图标-->
         <div class="brand">
             <span class="brand-logo">
-                <span class="ico">
-                    <svg>
-                        <use href="#i-note" />
-                    </svg>
-                </span>
+                <span class="brand-glyph">墨</span>
             </span>
             <span class="frame-left-shangxia">
                 <span class="brand-name">

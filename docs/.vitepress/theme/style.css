@@ -1,17 +1,20 @@
 /* ================= 设计变量 ================= */
+/* 主题：墨 —— 黑白灰的墨色排版，朱砂只留给左上角的「墨」字印章 */
 :root {
-    --bg: #f0f0f0;
+    --bg: #ececec;
     /* 页面底色（浅灰） */
     --card: #ffffff;
     /* 主体卡片底色 */
     --accent: #1f1f1f;
-    /* 主题色：黑（按钮、Logo、选中态） */
+    /* 主题色：黑（按钮、选中态、线标） */
     --accent-dark: #0d0d0d;
     /* 主题色深一档（标题、激活文字） */
     --accent-soft: #ececec;
     /* 主题色浅底（悬停、浅色按钮） */
     --on-accent: #ffffff;
     /* 压在主题色底上的文字色 */
+    --seal: #b23a2c;
+    /* 朱砂：只给「墨」字印章 */
     --text: #262626;
     /* 正文 */
     --text-2: #595959;
@@ -31,8 +34,15 @@
     --photo-label: #51606e;
     /* 配图色块上的标注文字 */
     --photo-label-bg: rgba(255, 255, 255, .75);
-    --shadow: 0 1px 3px rgba(20, 40, 30, .05);
-    --radius: 10px;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .06);
+    --shadow-lift: 0 10px 26px rgba(0, 0, 0, .12);
+    --card-line: rgba(0, 0, 0, .05);
+    --card-line-hover: rgba(0, 0, 0, .12);
+    --blob-1: rgba(0, 0, 0, .05);
+    --blob-2: rgba(0, 0, 0, .03);
+    --radius: 12px;
+    --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
+        "SimSun", Georgia, serif;
 }
 
 /* 暗色主题：只覆盖上面这组变量，其余样式全部复用 */
@@ -47,6 +57,7 @@
     --accent-soft: #2b2b2b;
     --on-accent: #141414;
     /* 白色按钮上的文字用黑 */
+    --seal: #c9564a;
     --text: #ebebeb;
     --text-2: #a8a8a8;
     --text-3: #7b7b7b;
@@ -57,7 +68,26 @@
     --photo-2: #3b4348;
     --photo-label: #c9d1d6;
     --photo-label-bg: rgba(0, 0, 0, .4);
-    --shadow: 0 1px 3px rgba(0, 0, 0, .45);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 30px rgba(0, 0, 0, .35);
+    --shadow-lift: 0 12px 28px rgba(0, 0, 0, .55);
+    --card-line: rgba(255, 255, 255, .06);
+    --card-line-hover: rgba(255, 255, 255, .16);
+    --blob-1: rgba(255, 255, 255, .05);
+    --blob-2: rgba(255, 255, 255, .03);
+}
+
+/* 只有首页（含 .home-card）才给整页铺上墨晕底色，文档页不受影响 */
+body:has(.home-card) {
+    background:
+        radial-gradient(1100px 520px at 88% -8%, var(--blob-1), transparent 60%),
+        radial-gradient(900px 460px at -8% 18%, var(--blob-2), transparent 55%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+.home-card ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 .layout * {
@@ -82,25 +112,33 @@
     cursor: pointer
 }
 
+.layout a:focus-visible,
+.layout button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px
+}
+
 /* ================= 整体布局：左 / 中 / 右 三栏 ================= */
 .home-card {
     max-width: 1180px;
-    margin: 0 auto;
+    margin: 28px auto 44px;
     background: var(--card);
-    border-radius: 22px;
-    padding: 26px 34px 44px;
+    border-radius: 24px;
+    padding: 28px 34px 46px;
     box-shadow: var(--shadow);
-    transition: background-color .2s;
+    transition: background-color .2s
 }
 
 .layout {
     display: grid;
     grid-template-columns: 190px minmax(0, 1fr) 270px;
-    gap: 36px;
+    gap: 38px;
     align-items: start;
-    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font: 15px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     color: var(--text);
+    -webkit-font-smoothing: antialiased
 }
 
 /* 关键：网格子项默认 min-width:auto，窄屏下会把容器撑宽，必须归零 */
@@ -145,36 +183,69 @@
     letter-spacing: .03em;
 }
 
+/* ================= 通用：左右侧栏面板 ================= */
+/* 两侧用极淡的底色区分，不描边，靠色差不靠线 */
+.side-left,
+.side-right {
+    background: var(--soft);
+    border-radius: 16px;
+    padding: 20px 15px 22px
+}
+
+.side-left .side-title,
+.side-right .side-title {
+    margin: 22px 0 12px
+}
+
 /* ================= 通用：侧栏小标题 ================= */
 .side-title {
-    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
     color: var(--text-3);
     font-weight: 600;
-    margin: 30px 0 12px
+    letter-spacing: .12em;
+    margin: 28px 0 12px
+}
+
+.side-title::before {
+    content: "";
+    width: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent)
 }
 
 /* ================= 左栏：上名字 ================= */
 .brand {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin: 6px 0 22px
+    gap: 10px;
+    margin: 4px 0 24px
 }
 
+/* 朱砂印章：全站唯一的「重色」，只出现在这里 */
 .brand-logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--on-accent);
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--seal);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 3px 10px rgba(178, 58, 44, .28);
+    transform: rotate(-3deg);
+    flex: none
 }
 
-.brand-logo .ico {
-    width: 30px;
-    height: 30px
+.brand-glyph {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: -1px
 }
 
 .brand-name {
@@ -186,9 +257,21 @@
 
 .frame-left-shangxia {
     display: flex;
-    /* 从上到下排 */
     flex-direction: column;
-    /* gap: 5px; */
+    line-height: 1.35;
+}
+
+.frame-left-shangxia .brand-name:first-child {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: var(--text-3)
+}
+
+.frame-left-shangxia .brand-name:last-child {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: .06em
 }
 
 /* ================= 左栏：明暗主题切换按钮 ================= */
@@ -202,6 +285,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color .2s, color .2s
 }
 
 .theme-toggle:hover {
@@ -231,26 +315,54 @@
 .nav {
     display: flex;
     flex-direction: column;
-    gap: 2px
+    gap: 3px
 }
 
 .nav-item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 8px;
-    border-radius: 8px;
+    padding: 9px 10px;
+    border-radius: 10px;
     color: var(--text-2);
     font-size: 15px;
+    transition: background-color .18s ease, color .18s ease
+}
+
+.nav-item .ico {
+    transition: color .18s ease, transform .18s ease;
+    color: var(--text-3)
 }
 
 .nav-item:hover {
-    background: var(--soft)
+    background: var(--soft);
+    color: var(--text)
+}
+
+.nav-item:hover .ico {
+    color: var(--accent)
 }
 
 .nav-item.active {
+    background: var(--accent-soft);
     color: var(--accent-dark);
     font-weight: 600
+}
+
+.nav-item.active .ico {
+    color: var(--accent)
+}
+
+.nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    bottom: 11px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent)
 }
 
 /* ================= 左栏：站点统计 ================= */
@@ -262,44 +374,57 @@
 
 .stat {
     background: var(--soft);
-    border-radius: 9px;
-    padding: 10px 12px;
+    border-radius: 11px;
+    padding: 11px 13px;
     display: flex;
     flex-direction: column;
-    gap: 2px
+    gap: 3px;
+    transition: transform .18s ease, box-shadow .18s ease
+}
+
+.stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow)
 }
 
 .stat-label {
     font-size: 12px;
-    color: var(--text-3)
+    color: var(--text-3);
+    letter-spacing: .04em
 }
 
 .stat-num {
-    font-size: 17px;
-    font-weight: 700
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums
 }
 
 /* ================= 左栏：Follow Me ================= */
 .follow {
     display: flex;
-    gap: 6px;
+    gap: 7px;
     flex-wrap: wrap
 }
 
 .follow-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     background: var(--accent-soft);
     color: var(--accent-dark);
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color .2s, color .2s, transform .2s
 }
 
 .follow-btn:hover {
     background: var(--accent);
-    color: var(--on-accent)
+    color: var(--on-accent);
+    transform: translateY(-2px)
 }
 
 /* ================= 左栏：标签 ================= */
@@ -309,57 +434,108 @@
     gap: 8px
 }
 
+/* 色块标签：每个标签一个低饱和色相（--h 由 nth-child 指定），浅底深字 */
 .tag {
-    background: var(--chip);
-    border-radius: 7px;
-    padding: 4px 12px;
+    --h: 0;
+    background: hsl(var(--h) 42% 92%);
+    color: hsl(var(--h) 40% 34%);
+    border-radius: 8px;
+    padding: 5px 12px;
     font-size: 12px;
-    color: var(--text-2)
+    font-weight: 500;
+    transition: background-color .18s, color .18s, transform .18s
 }
 
+.tag:nth-child(8n+1) { --h: 160 }   /* 嵌入式：松绿 */
+.tag:nth-child(8n+2) { --h: 215 }   /* 软件：靛蓝 */
+.tag:nth-child(8n+3) { --h: 32 }    /* 笔记：琥珀 */
+.tag:nth-child(8n+4) { --h: 350 }   /* 随笔：绛粉 */
+.tag:nth-child(8n+5) { --h: 275 }   /* 竞赛：紫 */
+.tag:nth-child(8n+6) { --h: 190 }   /* 第五人格：青 */
+.tag:nth-child(8n+7) { --h: 15 }    /* 话痨：珊瑚 */
+.tag:nth-child(8n+8) { --h: 245 }   /* 科技：靛紫 */
+
 .tag:hover {
-    background: var(--accent-soft);
-    color: var(--accent-dark)
+    background: hsl(var(--h) 45% 86%);
+    color: hsl(var(--h) 48% 28%);
+    transform: translateY(-1px)
+}
+
+.dark .tag {
+    background: hsl(var(--h) 24% 22%);
+    color: hsl(var(--h) 40% 76%)
+}
+
+.dark .tag:hover {
+    background: hsl(var(--h) 26% 28%);
+    color: hsl(var(--h) 45% 85%);
+    transform: translateY(-1px)
 }
 
 /* ================= 中栏：封面区 ================= */
 .hero {
     position: relative;
-    margin-bottom: 26px
+    margin-bottom: 30px
 }
 
 .ph-hero {
+    display: block;
+    width: 100%;
     height: 300px;
-    background: linear-gradient(135deg, #8fd3b0 0%, #5fa8b8 55%, #4b7fa8 100%)
+    object-fit: cover;
+    border-radius: 16px
+}
+
+/* 底部压暗，保证标题在任意封面上都读得清 */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(8, 18, 15, 0) 38%, rgba(8, 18, 15, .78) 100%);
+    pointer-events: none
+}
+
+.hero-caption {
+    position: absolute;
+    left: 28px;
+    bottom: 24px;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    color: #fff
 }
 
 .hero-title {
-    position: absolute;
-    right: 112px;
-    bottom: 26px;
-    color: #fff;
-    font-size: 28px;
+    font-family: var(--font-display);
+    font-size: 34px;
     font-weight: 700;
-    letter-spacing: .08em;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+    letter-spacing: .14em;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .35)
+}
+
+.hero-sub {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: .16em;
+    opacity: .82
 }
 
 .ph-avatar {
     position: absolute;
     right: 26px;
-    bottom: -16px;
-    width: 72px;
-    height: 72px;
+    bottom: -18px;
+    z-index: 1;
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     border: 3px solid var(--card);
     background: linear-gradient(135deg, #c9d6e8, #8fa5c0);
-    object-fit: cover;  /* 图片不是正方形时裁切而不是拉伸 */
-    border-radius: 50%; /* 想要圆形头像 */    
-}
-
-
-.ph-avatar .ph-label {
-    font-size: 11px
+    object-fit: cover;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .18)
 }
 
 /* ================= 中栏：分类筛选条 ================= */
@@ -370,7 +546,7 @@
     gap: 12px;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 24px;
+    margin-bottom: 22px;
 }
 
 .chips {
@@ -382,36 +558,62 @@
 .chip {
     background: var(--chip);
     color: var(--text-2);
-    border-radius: 7px;
-    padding: 5px 15px;
-    font-size: 13px
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: 13px;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease
 }
 
 .chip:hover {
-    background: var(--accent-soft)
+    background: var(--accent-soft);
+    color: var(--accent-dark)
+}
+
+.chip:active {
+    transform: scale(.96)
 }
 
 .chip.active {
     background: var(--accent);
-    color: var(--on-accent)
+    color: var(--on-accent);
+    font-weight: 600
 }
 
 .slogan {
+    font-family: var(--font-display);
     font-size: 13px;
     color: var(--text-3);
     white-space: nowrap
 }
 
 /* ================= 中栏：文章卡片 ================= */
+/* 每张卡片独立成块：白底、极淡描边、圆角、轻投影，卡片之间留 16px 空隙 */
 .post {
-    padding-bottom: 26px;
-    margin-bottom: 26px;
-    border-bottom: 1px solid var(--line)
+    display: block;
+    color: inherit;
+    background: var(--card);
+    padding: 20px 18px;
+    margin: 0 0 16px;
+    border: 1px solid var(--card-line);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .035);
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease,
+        border-color .22s ease;
+    will-change: transform
 }
 
 .post:last-child {
-    border-bottom: 0;
     margin-bottom: 0
+}
+
+.post:hover {
+    border-color: var(--card-line-hover);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-3px)
+}
+
+.dark .post {
+    box-shadow: none
 }
 
 .post-head {
@@ -427,13 +629,9 @@
     border-radius: 50%;
     flex: none;
     background: linear-gradient(135deg, #c9d6e8, #8fa5c0);
-    object-fit: cover;  /* 图片不是正方形时裁切而不是拉伸 */
-}
-
-.ph-avatar-sm .ph-label {
-    font-size: 10px;
-    padding: 2px 5px;
-    white-space: nowrap
+    object-fit: cover;
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12)
 }
 
 .post-author {
@@ -444,35 +642,44 @@
 
 .post-author .name {
     font-size: 14px;
+    font-weight: 600;
     color: var(--text-2)
 }
 
 .post-author .time {
     font-size: 12px;
-    color: var(--text-3)
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums
 }
 
 .post-title {
-    font-size: 19px;
+    font-family: var(--font-display);
+    font-size: 20px;
     font-weight: 700;
-    margin-bottom: 8px
+    letter-spacing: .01em;
+    line-height: 1.45;
+    margin-bottom: 8px;
+    color: var(--accent-dark);
+    transition: color .2s ease
 }
 
-.post-title a {
-    color: var(--accent-dark)
-}
-
-.post-title a:hover {
-    text-decoration: underline
+.post:hover .post-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px
 }
 
 .post-excerpt {
     color: var(--text-2);
     font-size: 15px;
-    margin-bottom: 14px
+    margin-bottom: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden
 }
 
-/* 【图片位：文章配图】色块，真图替换后高度可删 */
+/* 【图片位：文章配图】色块 */
 .ph-photo {
     height: 340px;
     background: linear-gradient(135deg, var(--photo-1), var(--photo-2));
@@ -484,10 +691,30 @@
     background: var(--photo-label-bg)
 }
 
+/* 文章卡片封面真图：外框裁切，悬停时图片轻微放大 */
+.post-cover-wrap {
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    background: var(--soft)
+}
+
+.post-cover {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform .5s ease
+}
+
+.post:hover .post-cover {
+    transform: scale(1.04)
+}
+
 .post-meta {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     font-size: 13px;
     color: var(--text-3);
     flex-wrap: wrap
@@ -504,36 +731,100 @@
     height: 15px
 }
 
-.read-btn {
-    margin-left: auto;
-    background: var(--accent);
-    color: var(--on-accent);
-    border-radius: 7px;
-    padding: 5px 16px;
-    font-size: 13px
+.post-cat {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600
 }
 
-.read-btn:hover {
-    background: var(--accent-dark)
+.post-cat .ico {
+    color: var(--accent)
+}
+
+/* 首页分页 */
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px
+}
+
+.pager-btn {
+    padding: 7px 18px;
+    font-size: 13px;
+    color: var(--text-2);
+    background: var(--soft);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color .18s, color .18s
+}
+
+.pager-btn:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+.pager-btn:disabled {
+    opacity: .38;
+    cursor: not-allowed
+}
+
+.pager-info {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums
 }
 
 /* ================= 右栏 ================= */
+/* 区块之间只留呼吸感，不画分隔线 */
+.side-right>div:not(.top-icons) {
+    padding-bottom: 6px
+}
+
+.side-right>div:last-child {
+    padding-bottom: 0
+}
+
 .top-icons {
     display: flex;
     justify-content: flex-end;
-    gap: 14px;
+    gap: 8px;
     color: var(--text-3);
-    margin-bottom: 6px
+    margin-bottom: 4px
+}
+
+.top-icons a {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color .18s, color .18s
+}
+
+.top-icons a:hover {
+    background: var(--accent-soft);
+    color: var(--accent-dark)
 }
 
 .top-icons .ico {
-    width: 19px;
-    height: 19px
+    width: 18px;
+    height: 18px
 }
 
 .ph-daily {
-    height: 150px;
-    background: linear-gradient(135deg, #9fd0e6, #6fa5c8)
+    display: block;
+    width: 100%;
+    height: 156px;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--photo-1), var(--photo-2));
+    border-radius: var(--radius)
 }
 
 .about {
@@ -545,9 +836,10 @@
 .about li {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-size: 14px;
-    color: var(--text-2)
+    color: var(--text-2);
+    line-height: 1.5
 }
 
 .about .ico {
@@ -557,15 +849,16 @@
 .links {
     display: flex;
     flex-direction: column;
-    gap: 10px
+    gap: 11px
 }
 
 .links a {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-size: 14px;
-    color: var(--text-2)
+    color: var(--text-2);
+    transition: color .18s, transform .18s
 }
 
 .links a::before {
@@ -575,13 +868,20 @@
     border-radius: 50%;
     border: 1px solid var(--text-3);
     flex: none;
+    transition: background-color .18s, border-color .18s
 }
 
 .links a:hover {
-    color: var(--accent-dark)
+    color: var(--accent-dark);
+    transform: translateX(2px)
 }
 
-/* 【图片位：专题页缩略图】三张色块 */
+.links a:hover::before {
+    background: var(--accent);
+    border-color: var(--accent)
+}
+
+/* 【图片位：专题页缩略图】收敛过的四块墨色 */
 .topics {
     display: flex;
     flex-direction: column;
@@ -595,37 +895,39 @@
     overflow: hidden;
     display: flex;
     align-items: flex-end;
-    padding: 12px 14px;
+    padding: 12px 15px;
+    transition: transform .22s ease, box-shadow .22s ease, filter .22s ease
+}
+
+.topic:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    filter: saturate(1.12)
 }
 
 .topic-name {
     color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, .3)
-}
-
-.topic-tip {
-    position: absolute;
-    top: 8px;
-    right: 10px;
-    font-size: 11px;
-    color: #fff;
-    background: rgba(0, 0, 0, .28);
-    padding: 2px 8px;
-    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .35)
 }
 
 .ph-t1 {
-    background: linear-gradient(135deg, #f3b6c4, #d98aa5)
+    background: linear-gradient(135deg, #3c6e5f, #21463b)
 }
 
 .ph-t2 {
-    background: linear-gradient(135deg, #8fb8e8, #5f8fc8)
+    background: linear-gradient(135deg, #4d7080, #2c4a56)
 }
 
 .ph-t3 {
-    background: linear-gradient(135deg, #a9d8b8, #6fb88c)
+    background: linear-gradient(135deg, #8a6a3f, #5a4226)
+}
+
+.ph-t4 {
+    background: linear-gradient(135deg, #7a5160, #4c2f3a)
 }
 
 /* ================= 响应式 ================= */
@@ -652,6 +954,7 @@
 
 @media (max-width:760px) {
     .home-card {
+        margin: 12px auto 24px;
         padding: 20px 18px 32px;
         border-radius: 16px
     }
@@ -666,17 +969,35 @@
     }
 
     .ph-hero {
-        height: 200px
+        height: 200px;
+        border-radius: 12px
+    }
+
+    .hero::after {
+        border-radius: 12px
+    }
+
+    .hero-caption {
+        left: 18px;
+        bottom: 18px
+    }
+
+    .hero-title {
+        font-size: 24px
+    }
+
+    .ph-avatar {
+        right: 16px;
+        width: 64px;
+        height: 64px
     }
 
     .ph-photo {
         height: 200px
     }
 
-    .hero-title {
-        font-size: 22px;
-        right: 96px;
-        bottom: 20px
+    .post-cover {
+        height: 180px
     }
 
     .filter {
@@ -686,5 +1007,15 @@
 
     .slogan {
         display: none
+    }
+}
+
+/* 尊重系统「减少动态效果」设置 */
+@media (prefers-reduced-motion: reduce) {
+    .layout *,
+    .layout *::before,
+    .layout *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important
     }
 }

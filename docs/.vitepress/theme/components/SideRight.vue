@@ -43,23 +43,26 @@
         <div>
             <h3 class="side-title">列表链接</h3>
             <ul class="links">
-                <li><a href="https://ucnp1dns75zd.feishu.cn/wiki/MYXiwXbPwiPIFUkx5eXc4rk2nIa?fromScene=spaceOverview" target="bank"><span>社团飞书知识库链接</span></a></li>
-                <li><a href="#"><span>四轴飞行器飞控记录</span></a></li>
-                <li><a href="https://ucnp1dns75zd.feishu.cn/wiki/CGuCwsXWLixQ72kMbxCc9TOznQb?fromScene=spaceOverview" target="bank"><span>k230使用</span></a></li>
-                <li><a href="#"><span>循迹巡逻小车制作记录</span></a></li>
-                <li><a href="#"><span>个人搭建博客记录</span></a></li>
+                <li><a href="https://ucnp1dns75zd.feishu.cn/wiki/MYXiwXbPwiPIFUkx5eXc4rk2nIa?fromScene=spaceOverview" target="bank">
+                    <span>社团飞书知识库链接</span></a></li>
+                <li><a href="https://github.com/Silence-panda/technology-weekly/blob/main/README.md" target="bank">
+                    <span>每周科技新闻</span></a></li>
+                <li><a href="https://ucnp1dns75zd.feishu.cn/wiki/CGuCwsXWLixQ72kMbxCc9TOznQb?fromScene=spaceOverview" target="bank">
+                    <span>k230使用</span></a></li>
+                <!-- <li><a href="#"><span>循迹巡逻小车制作记录</span></a></li> -->
+                <li><a href="/notes/github.io网站搭建记录.html">
+                    <span>github.io搭建博客记录</span></a></li>
             </ul>
         </div>
 
         <div>
             <h3 class="side-title">专题页</h3>
             <div class="topics">
-                <!-- 【图片位 6】专题缩略图 ×3：建议 540×170，真图替换这三个 a 的背景 -->
-                <a class="topic ph-t1" href="#"><span class="topic-tip">专题图</span><span
-                        class="topic-name">嵌入式</span></a>
-                <a class="topic ph-t2" href="#"><span class="topic-tip">专题图</span><span class="topic-name">软件</span></a>
-                <a class="topic ph-t3" href="#"><span class="topic-tip">专题图</span><span class="topic-name">笔记</span></a>
-                <a class="topic ph-t3" href="#"><span class="topic-tip">专题图</span><span class="topic-name">随笔</span></a>
+                <!-- 【图片位 6】专题缩略图 ×4：建议 540×170，真图替换这四个 a 的背景 -->
+                <a class="topic ph-t1" href="/projects/"><span class="topic-name">嵌入式</span></a>
+                <a class="topic ph-t2" href="/projects/"><span class="topic-name">软件</span></a>
+                <a class="topic ph-t3" href="/notes/"><span class="topic-name">笔记</span></a>
+                <a class="topic ph-t4" href="/Essays/"><span class="topic-name">随笔</span></a>
             </div>
         </div>
 
