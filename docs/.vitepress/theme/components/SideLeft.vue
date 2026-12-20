@@ -32,9 +32,9 @@
             <a class="nav-item" href="/Essays/"><span class="ico"><svg>
                         <use href="#i-tag" />
                     </svg></span><span>随笔</span></a>
-            <a class="nav-item" href="#"><span class="ico"><svg>
+            <a class="nav-item" href="/recommends/"><span class="ico"><svg>
                         <use href="#i-info" />
-                    </svg></span><span>关于</span></a>
+                    </svg></span><span>推荐</span></a>
         </nav>
 
         <h3 class="side-title">站点统计</h3>
