@@ -1,6 +1,13 @@
 ---
 title: 笔记
 posts:
+  - title: VMware安装及Ubuntu虚拟机安装
+    url: https://ucnp1dns75zd.feishu.cn/wiki/LDQFwaUoSiO6EOkYp1Lc9JkVnuf?fromScene=spaceOverview
+    date: "2026-12-31"
+    cover: 
+    category: 笔记
+    description: VMware安装及Ubuntu虚拟机安装的学习
+
   - title: github.io网站搭建记录
     url: /notes/github.io网站搭建记录.html
     date: "2026-12-20"
